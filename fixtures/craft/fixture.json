@@ -14,5 +14,19 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "composer.json": "{\n  \"name\": \"acme/site\",\n  \"require\": {\n    \"craftcms/cms\": \"^5.0\",\n    \"php\": \">=8.2\"\n  }\n}\n",
+    "config/general.php": "<?php\nreturn ['*' => ['devMode' => true]];\n",
+    "craft": "#!/usr/bin/env php\n<?php\n",
+    "templates/_components/card.twig": "<div class=\"card\">\n  <p>{{ entry.title }}</p>\n</div>\n",
+    "templates/_layout.twig": "<!doctype html>\n<body>\n  {% block content %}{% endblock %}\n</body>\n",
+    "templates/index.twig": "{% extends \"_layout\" %}\n{% block content %}\n  <h1 class=\"text-3xl\">Craft home</h1>\n{% endblock %}\n"
+  },
+  "production": {
+    "web/index.html": "<h1 class=\"text-3xl\">Craft home</h1>\n"
+  },
+  "rendered": {
+    "index.html": "<body><!-- aotus-src: templates/index.twig:3:3 --><h1 id=\"title\" class=\"text-3xl\">Craft home</h1><!-- aotus-src: templates/_components/card.twig:1:1 --><div id=\"card\" class=\"card\"><p>Entry</p></div></body>\n"
+  }
 }
