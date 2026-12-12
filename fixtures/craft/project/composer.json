@@ -1,0 +1,7 @@
+{
+  "name": "acme/site",
+  "require": {
+    "craftcms/cms": "^5.0",
+    "php": ">=8.2"
+  }
+}

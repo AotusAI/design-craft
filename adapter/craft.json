@@ -1,0 +1,118 @@
+{
+  "id": "craft",
+  "name": "Craft CMS (Twig)",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "symfony-twig",
+    "html-tailwind"
+  ],
+  "description": "Craft CMS 4 and 5 sites with Twig templates.",
+  "detect": {
+    "files": [
+      "craft",
+      "config/general.php",
+      "templates/**/*.twig"
+    ],
+    "composer": [
+      "craftcms/cms"
+    ],
+    "requireFiles": [
+      "craft"
+    ],
+    "weights": {
+      "file": 0.25,
+      "dep": 0.6
+    }
+  },
+  "devServer": {
+    "command": "ddev start",
+    "url": "http://localhost",
+    "timeoutSec": 240,
+    "alternatives": [
+      {
+        "when": ".ddev/config.yaml",
+        "command": "ddev start"
+      },
+      {
+        "when": "web/index.php",
+        "command": "php craft serve",
+        "url": "http://localhost:8080"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "template-comments",
+      "marker": "aotus-src"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "templates/_components/**/*.twig",
+      "templates/_partials/**/*.twig"
+    ],
+    "exclude": [],
+    "kind": "twig-include"
+  },
+  "styling": [
+    {
+      "glob": "*.twig",
+      "kind": "template-class"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "css-vars",
+      "path": "src/css/app.css"
+    }
+  ],
+  "helpers": [
+    {
+      "id": "craft-aotus-source",
+      "description": "Twig node visitor (the Symfony helper, registered through Craft) that starts each rendered template with <!-- aotus-src: path:1:1 -->.",
+      "files": [
+        "AotusSourceTwigExtension.php"
+      ],
+      "install": "craft-config",
+      "devGuard": "Craft devMode is on"
+    }
+  ],
+  "stripCheck": {
+    "build": [],
+    "outputGlobs": [
+      "web/**/*.{html,js}",
+      "storage/runtime/compiled_templates/**/*.php"
+    ]
+  },
+  "promote": {
+    "routeFile": "templates/{kebab}.twig",
+    "indexFile": "templates/index.twig",
+    "componentFile": "templates/_components/{kebab}.twig",
+    "assetDir": "web/assets/",
+    "assetUrl": "/assets/",
+    "fontDir": "web/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "web/css/fonts.css",
+    "motion": "css",
+    "rules": "Write Twig templates that extend the site layout (templates/_layout.twig or the existing one). A template in templates/ is a route by its path. Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "vendor/**",
+      "message": "Dependencies are never edited; override in your own code."
+    },
+    {
+      "glob": "node_modules/**",
+      "message": "Dependencies are never edited; override in your own code."
+    },
+    {
+      "glob": "storage/**",
+      "message": "Craft runtime files are generated."
+    }
+  ],
+  "editRulesFile": "skills/craft-design/SKILL.md"
+}
